@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenEngineering Toolkit</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --panel: #172033;
+  --accent: #38bdf8;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 50px 20px;
+  text-align: center;
+  background: linear-gradient(135deg,#172554,#0f172a);
+  border-bottom: 1px solid #334155;
+}
+h1 { color: var(--accent); font-size: 36px; }
+h2 { font-size: 20px; margin-top: 0; }
+p { line-height: 1.6; }
+.subtitle { color: var(--muted); }
+.version {
+  display: inline-block;
+  padding: 7px 14px;
+  background: #164e63;
+  border-radius: 20px;
+  color: #67e8f9;
+  font-size: 13px;
+}
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 20px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid #334155;
+  border-radius: 16px;
+  padding: 24px;
+}
+.card:hover { border-color: var(--accent); }
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--accent);
+  color: #082f49;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background: #7dd3fc; }
+.result {
+  margin-top: 16px;
+  padding: 16px;
+  background: #0f172a;
+  border-radius: 8px;
+  color: #67e8f9;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.formula {
+  font-size: 13px;
+  color: var(--muted);
+}
+footer {
+  padding: 30px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid #334155;
+}
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="version">OPEN SOURCE | v1.0.0</span>
+  <h1>OpenEngineering Toolkit</h1>
+  <p class="subtitle">
+    Free engineering calculators for engineers,
+    students and technical professionals.
+  </p>
+</header>
+
+<main>
+<div class="grid">
+
+<section class="card">
+  <h2>01 — Unit Converter</h2>
+  <p class="formula">Length conversion</p>
+  <label for="unitValue">Value</label>
+  <input id="unitValue" type="number" value="1" step="any">
+  <label for="fromUnit">From</label>
+  <select id="fromUnit">
+    <option value="1">Meters (m)</option>
+    <option value="0.001">Millimeters (mm)</option>
+    <option value="0.01">Centimeters (cm)</option>
+    <option value="1000">Kilometers (km)</option>
+    <option value="0.0254">Inches (in)</option>
+    <option value="0.3048">Feet (ft)</option>
+  </select>
+  <label for="toUnit">To</label>
+  <select id="toUnit">
+    <option value="0.001">Millimeters (mm)</option>
+    <option value="1">Meters (m)</option>
+    <option value="0.01">Centimeters (cm)</option>
+    <option value="1000">Kilometers (km)</option>
+    <option value="0.0254">Inches (in)</option>
+    <option value="0.3048">Feet (ft)</option>
+  </select>
+  <button onclick="convert()">Convert</button>
+  <div class="result" id="unitResult" aria-live="polite">Ready</div>
+</section>
+
+<section class="card">
+  <h2>02 — Material Mass</h2>
+  <p class="formula">m = density × volume</p>
+  <label for="material">Material (nominal density)</label>
+  <select id="material">
+    <option value="7850">Steel — 7850 kg/m³</option>
+    <option value="2700">Aluminum — 2700 kg/m³</option>
+    <option value="8960">Copper — 8960 kg/m³</option>
+    <option value="2400">Concrete — 2400 kg/m³</option>
+    <option value="1000">Water — 1000 kg/m³</option>
+  </select>
+  <label for="volume">Volume (m³)</label>
+  <input id="volume" type="number" value="1" min="0" step="any">
+  <button onclick="mass()">Calculate mass</button>
+  <div class="result" id="massResult" aria-live="polite">Ready</div>
+</section>
+
+<section class="card">
+  <h2>03 — Geometry Calculator</h2>
+  <p class="formula">A = L × W | V = L × W × H</p>
+  <label for="length">Length (m)</label>
+  <input id="length" type="number" value="5" min="0" step="any">
+  <label for="width">Width (m)</label>
+  <input id="width" type="number" value="3" min="0" step="any">
+  <label for="height">Height (m)</label>
+  <input id="height" type="number" value="2" min="0" step="any">
+  <button onclick="geometry()">Calculate</button>
+  <div class="result" id="geometryResult" aria-live="polite">Ready</div>
+</section>
+
+<section class="card">
+  <h2>04 — Electrical Calculator</h2>
+  <p class="formula">I = U / R | P = U × I</p>
+  <label for="voltage">Voltage (V)</label>
+  <input id="voltage" type="number" value="24" min="0" step="any">
+  <label for="resistance">Resistance (Ω)</label>
+  <input id="resistance" type="number" value="12" min="0" step="any">
+  <button onclick="electrical()">Calculate</button>
+  <div class="result" id="electricalResult" aria-live="polite">Ready</div>
+</section>
+
+<section class="card">
+  <h2>05 — Mechanical Stress</h2>
+  <p class="formula">σ = F / A</p>
+  <label for="force">Axial force (N, magnitude)</label>
+  <input id="force" type="number" value="10000" min="0" step="any">
+  <label for="area">Cross-sectional area (mm²)</label>
+  <input id="area" type="number" value="100" min="0" step="any">
+  <button onclick="stress()">Calculate stress</button>
+  <div class="result" id="stressResult" aria-live="polite">Ready</div>
+</section>
+
+<section class="card">
+  <h2>06 — Rotational Power</h2>
+  <p class="formula">P = T × 2π × n / 60</p>
+  <label for="torque">Torque (Nm)</label>
+  <input id="torque" type="number" value="100" min="0" step="any">
+  <label for="rpm">Rotational speed (RPM)</label>
+  <input id="rpm" type="number" value="1500" min="0" step="any">
+  <button onclick="power()">Calculate power</button>
+  <div class="result" id="powerResult" aria-live="polite">Ready</div>
+</section>
+
+</div>
+
+<p class="subtitle">
+  These tools are intended for educational and preliminary
+  engineering calculations. Results must be independently
+  verified before use in safety-critical engineering designs.
+</p>
+</main>
+
+<footer>
+  <p>OpenEngineering Toolkit — MIT License</p>
+  <p>Developed for the open-source engineering community.</p>
+  <a href="https://github.com/amarpacicbusiness/openengineering-toolkit">
+    Source code on GitHub
+  </a>
+</footer>
+
+<script>
+const el = id => document.getElementById(id);
+
+function num(id) {
+  const field = el(id);
+  const value = Number(field.value);
+  return field.value.trim() === "" || !Number.isFinite(value)
+    ? NaN : value;
+}
+
+function fmt(value) {
+  return Number.isFinite(value)
+    ? Number(value.toPrecision(8)).toLocaleString("en-US", {
+        maximumSignificantDigits: 8
+      })
+    : "Out of range";
+}
+
+function valid(...values) {
+  return values.every(v => Number.isFinite(v) && v >= 0);
+}
+
+function show(id, text) {
+  el(id).textContent = text;
+}
+
+function convert() {
+  const value = num("unitValue");
+  if (!Number.isFinite(value))
+    return show("unitResult", "Enter a valid number.");
+  const result = value * num("fromUnit") / num("toUnit");
+  const unit = el("toUnit").selectedOptions[0].textContent;
+  show("unitResult", fmt(result) + " — " + unit);
+}
+
+function mass() {
+  const v = num("volume");
+  if (!valid(v))
+    return show("massResult", "Enter a valid volume.");
+  show("massResult", fmt(v * num("material")) + " kg");
+}
+
+function geometry() {
+  const l = num("length");
+  const w = num("width");
+  const h = num("height");
+  if (!valid(l,w,h))
+    return show("geometryResult", "Enter valid dimensions.");
+  show("geometryResult",
+    "Area: " + fmt(l*w) + " m² | Volume: " +
+    fmt(l*w*h) + " m³");
+}
+
+function electrical() {
+  const u = num("voltage");
+  const r = num("resistance");
+  if (!valid(u,r) || r === 0)
+    return show("electricalResult", "Resistance must be positive.");
+  const i = u/r;
+  show("electricalResult",
+    "Current: " + fmt(i) + " A | Power: " + fmt(u*i) + " W");
+}
+
+function stress() {
+  const f = num("force");
+  const a = num("area");
+  if (!valid(f,a) || a === 0)
+    return show("stressResult", "Area must be positive.");
+  show("stressResult", fmt(f/a) + " MPa");
+}
+
+function power() {
+  const t = num("torque");
+  const n = num("rpm");
+  if (!valid(t,n))
+    return show("powerResult", "Enter valid torque and speed.");
+  const p = t*2*Math.PI*n/60;
+  show("powerResult", fmt(p/1000) + " kW");
+}
+
+function calculateAll() {
+  convert();
+  mass();
+  geometry();
+  electrical();
+  stress();
+  power();
+}
+
+document.querySelectorAll("input, select").forEach(field => {
+  field.addEventListener("input", calculateAll);
+});
+
+calculateAll();
+</script>
+
+</body>
+</html>
